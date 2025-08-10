@@ -1,0 +1,29 @@
+---
+import PostCard from "../components/PostCard.astro";
+const matches = import.meta.glob("../pages/posts/*.md", { eager: true });
+const posts: any[] = Object.values(matches);
+---
+
+<div class="post-container">
+  {
+    posts.map((post) => (
+      <PostCard
+        route={post.frontmatter.route}
+        title={post.frontmatter.title}
+        cont={post.rawContent}
+        pubDate={post.frontmatter.pubDate}
+      />
+    ))
+  }
+</div>
+
+<style>
+  .post-container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+    gap: 2rem;
+  }
+</style>

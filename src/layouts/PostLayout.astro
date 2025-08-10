@@ -1,0 +1,26 @@
+---
+import type { GetStaticPaths } from "astro";
+import NavBar from "../components/NavBar.astro";
+import Layout from "./Layout.astro";
+const { frontmatter } = Astro.props;
+---
+
+<Layout>
+  <NavBar />
+  <div class="post-content">
+    <h1>{frontmatter.title}</h1>
+    <slot />
+  </div>
+</Layout>
+
+<style>
+  .post-content {
+    font-size: 20px;
+    max-width: 60ch;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 3rem;
+  }
+</style>

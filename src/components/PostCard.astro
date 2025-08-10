@@ -1,0 +1,54 @@
+---
+const { title, cont, route, pubDate } = Astro.props;
+console.log(Astro.params);
+---
+
+<div class="card-container">
+  <div class="card">
+    <a href={route}><h2 class="card-title">{title}</h2> </a>
+    <p class="card-paragraph">
+      {cont}
+    </p>
+    <p class="date">{pubDate}</p>
+  </div>
+</div>
+
+<style>
+  .card-container {
+    max-width: 350px;
+    height: 400px;
+    padding: 8px 12px 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: row;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .date {
+    font-weight: 600;
+  }
+  .card-container:hover {
+    border: 1px solid #666;
+  }
+  .card-title {
+    text-wrap: balance;
+    font-size: 30px;
+    line-height: 35px;
+  }
+  .card-title:hover {
+    cursor: pointer;
+  }
+  .card-paragraph {
+    font-size: 18px;
+    width: 35ch;
+    display: -webkit-box;
+    -webkit-line-clamp: 6;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .card a {
+    text-decoration: none;
+    color: black;
+  }
+</style>
